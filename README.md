@@ -12,3 +12,8 @@
 `config.json` には指定済みのDrive共有URLが入っています。Driveフォルダは「リンクを知っている全員が閲覧可」にしてください。
 
 写真の追加・削除は最大約10分でPagesへ反映され、VRChat側はPrefabの `Manifest Refresh Seconds` 間隔で再読込します。Worldの再アップロードは不要です。
+
+## 今すぐ同期
+
+`SyncDriveAlbumNow.cmd` をダブルクリックすると、定期実行を待たずに同期を開始します。
+約30〜60秒後、VRChat内アルバムの更新アイコンを押してください。
