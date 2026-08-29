@@ -1,4 +1,4 @@
-# Drive Album Sync
+# Drive Album Sync (MAKIDrivePhotoAlbum v1.0.1)
 
 公開Google Driveフォルダの写真を10分ごとに取得し、2048px以下へ最適化してGitHub Pagesへ配信します。
 
@@ -12,6 +12,10 @@
 `config.json` には指定済みのDrive共有URLが入っています。Driveフォルダは「リンクを知っている全員が閲覧可」にしてください。
 
 写真の追加・削除は最大約10分でPagesへ反映され、VRChat側はPrefabの `Manifest Refresh Seconds` 間隔で再読込します。Worldの再アップロードは不要です。
+
+## 定期ワークフロー停止対策
+
+`.github/workflows/keepalive.yml` が月1回だけ活動記録を更新します。GitHubの公開リポジトリで60日間活動がない場合にスケジュール実行が停止されることを防ぐためのものです。初回設定後の追加操作は不要です。
 
 ## 今すぐ同期
 
