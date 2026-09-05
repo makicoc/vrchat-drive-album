@@ -12,6 +12,9 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -28,11 +31,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install Pillow==11.3.0
-      - run: python sync_drive.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Google Driveから写真を同期
+        id: sync
+        run: python sync_drive.py
+      - if: steps.sync.outputs.skipped != 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.sync.outputs.skipped != 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - name: Deploy GitHub Pages
+        if: steps.sync.outputs.skipped != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
